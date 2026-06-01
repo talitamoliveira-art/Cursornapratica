@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sua 1ª aplicação — ArenaCash MVP</title>
+  <link rel="stylesheet" href="css/onboarding.css">
+</head>
+<body>
+  <div class="demo-shell">
+    <p class="demo-label">Onboarding MVP · guided_first_application_v1</p>
+
+    <div class="phone" role="application" aria-label="Protótipo onboarding ArenaCash">
+
+      <!-- HOME (gatilho) -->
+      <section class="screen is-active" data-step="home">
+        <header class="app-header">
+          <div class="brand-lockup">
+            <div class="brand-symbol" aria-hidden="true">A</div>
+            <span class="brand-wordmark">arenacash</span>
+          </div>
+          <button class="icon-btn" type="button" aria-label="Perfil">👤</button>
+        </header>
+        <div class="screen-body">
+          <p class="home-greeting">Olá, investidor 👋</p>
+          <p class="body-sm" style="margin-bottom: 24px;">Primeiro acesso detectado — vamos começar?</p>
+          <article class="card card--hero">
+            <p class="hero-card__title">Sua primeira aplicação</p>
+            <p class="hero-card__subtitle">Aplique R$ 50 em renda fixa em poucos minutos.</p>
+            <button class="btn btn--primary" type="button" data-goto="welcome">Começar agora</button>
+          </article>
+          <p class="section-label">Explorar</p>
+          <div class="product-grid">
+            <div class="product-mini">Ações</div>
+            <div class="product-mini">Fundos</div>
+            <div class="product-mini">Cripto</div>
+            <div class="product-mini">Tesouro</div>
+          </div>
+        </div>
+        <footer class="pa-footer" aria-label="Product Arena">
+          <div class="pa-logo"><span class="pa-logo__product">PRODUCT</span> <span class="pa-logo__arena">ARENA</span></div>
+        </footer>
+      </section>
+
+      <!-- PASSO 1 — Boas-vindas -->
+      <section class="screen" data-step="welcome">
+        <header class="app-header app-header--light">
+          <div class="brand-lockup">
+            <div class="brand-symbol" aria-hidden="true">A</div>
+            <span class="brand-wordmark" style="color: var(--neutral-900);">arenacash</span>
+          </div>
+          <button class="icon-btn" type="button" aria-label="Explorar depois" data-dismiss>×</button>
+        </header>
+        <div class="progress" aria-hidden="true">
+          <span class="progress__dot is-active"></span>
+          <span class="progress__dot"></span>
+          <span class="progress__dot"></span>
+          <span class="progress__dot"></span>
+        </div>
+        <div class="screen-body">
+          <h1 class="display-md">Sua primeira aplicação</h1>
+          <p class="body-text">Aplique R$ 50 em renda fixa em poucos minutos. Simples, seguro e sem taxas.</p>
+          <article class="card card--illustration">
+            <div class="illustration-icon" aria-hidden="true">📈</div>
+            <p class="body-sm">Comece com o básico — renda fixa com risco baixo</p>
+          </article>
+          <div class="spacer"></div>
+        </div>
+        <footer class="screen-footer">
+          <button class="btn btn--primary" type="button" data-goto="education">Começar agora</button>
+          <button class="btn btn--text" type="button" data-dismiss>Explorar depois</button>
+        </footer>
+      </section>
+
+      <!-- PASSO 2 — Educação -->
+      <section class="screen" data-step="education">
+        <header class="app-header app-header--light">
+          <button class="icon-btn" type="button" aria-label="Voltar" data-back>←</button>
+          <span class="app-header__title">Sua 1ª aplicação</span>
+          <button class="icon-btn" type="button" aria-label="Explorar depois" data-dismiss>×</button>
+        </header>
+        <div class="progress" aria-hidden="true">
+          <span class="progress__dot is-done"></span>
+          <span class="progress__dot is-active"></span>
+          <span class="progress__dot"></span>
+          <span class="progress__dot"></span>
+        </div>
+        <div class="screen-body">
+          <h2 class="heading-lg">O que é renda fixa?</h2>
+          <article class="card" style="margin-bottom: 16px;">
+            <p class="body-sm" style="color: var(--neutral-700); margin-bottom: 12px;">
+              Você empresta dinheiro e recebe juros previsíveis. É uma forma segura de começar a investir.
+            </p>
+            <span class="badge">✓ Risco baixo</span>
+          </article>
+          <article class="card product-card">
+            <p class="product-card__name">CDB Arena</p>
+            <p class="product-card__meta">100% CDI · Liquidez diária</p>
+          </article>
+          <div class="spacer"></div>
+        </div>
+        <footer class="screen-footer">
+          <button class="btn btn--primary" type="button" data-goto="amount">Entendi, continuar</button>
+        </footer>
+      </section>
+
+      <!-- PASSO 3 — Valor -->
+      <section class="screen" data-step="amount">
+        <header class="app-header app-header--light">
+          <button class="icon-btn" type="button" aria-label="Voltar" data-back>←</button>
+          <span class="app-header__title">Quanto aplicar?</span>
+          <button class="icon-btn" type="button" aria-label="Explorar depois" data-dismiss>×</button>
+        </header>
+        <div class="progress" aria-hidden="true">
+          <span class="progress__dot is-done"></span>
+          <span class="progress__dot is-done"></span>
+          <span class="progress__dot is-active"></span>
+          <span class="progress__dot"></span>
+        </div>
+        <div class="screen-body">
+          <h2 class="heading-lg">Quanto você quer aplicar?</h2>
+          <div class="amount-field">
+            <div class="amount-field__input-wrap">
+              <span class="amount-field__prefix">R$</span>
+              <input class="amount-field__input numeric" id="amount-input" type="text" inputmode="decimal" value="50,00" aria-label="Valor da aplicação">
+            </div>
+          </div>
+          <p class="body-sm" style="margin-bottom: 16px;">Saldo disponível: R$ 500,00 · Mínimo: R$ 50,00</p>
+          <div class="amount-chips">
+            <button class="chip is-selected" type="button" data-amount="50">R$ 50</button>
+            <button class="chip" type="button" data-amount="100">R$ 100</button>
+            <button class="chip" type="button" data-amount="200">R$ 200</button>
+          </div>
+          <article class="card">
+            <div class="card-row"><span class="card-row__label">Produto</span><span class="card-row__value">CDB Arena</span></div>
+            <div class="card-row"><span class="card-row__label">Rentabilidade</span><span class="card-row__value numeric">100% CDI</span></div>
+            <div class="card-row"><span class="card-row__label">Prazo</span><span class="card-row__value">Liquidez diária</span></div>
+          </article>
+          <div class="spacer"></div>
+        </div>
+        <footer class="screen-footer">
+          <button class="btn btn--primary" type="button" data-goto="confirm">Revisar aplicação</button>
+        </footer>
+      </section>
+
+      <!-- PASSO 4 — Confirmação -->
+      <section class="screen" data-step="confirm">
+        <header class="app-header app-header--light">
+          <button class="icon-btn" type="button" aria-label="Voltar" data-back>←</button>
+          <span class="app-header__title">Confirmar</span>
+          <button class="icon-btn" type="button" aria-label="Explorar depois" data-dismiss>×</button>
+        </header>
+        <div class="progress" aria-hidden="true">
+          <span class="progress__dot is-done"></span>
+          <span class="progress__dot is-done"></span>
+          <span class="progress__dot is-done"></span>
+          <span class="progress__dot is-active"></span>
+        </div>
+        <div class="screen-body">
+          <h2 class="heading-lg">Confirme sua aplicação</h2>
+          <article class="card" style="margin-bottom: 16px;">
+            <p class="section-label" style="margin-bottom: 8px;">Valor</p>
+            <p class="display-md numeric" id="confirm-amount" style="font-size: 32px; margin-bottom: 16px;">R$ 50,00</p>
+            <div class="card-row"><span class="card-row__label">Produto</span><span class="card-row__value">CDB Arena</span></div>
+            <div class="card-row"><span class="card-row__label">Rentab.</span><span class="card-row__value numeric">100% CDI</span></div>
+            <div class="card-row"><span class="card-row__label">Liquidez</span><span class="card-row__value">Diária</span></div>
+          </article>
+          <div class="info-note">
+            <span class="info-note__icon">i</span>
+            <span>Ao confirmar, o valor será debitado da sua conta Arena Cash.</span>
+          </div>
+          <div class="spacer"></div>
+        </div>
+        <footer class="screen-footer">
+          <button class="btn btn--primary" type="button" data-goto="success">Confirmar aplicação</button>
+          <button class="btn btn--text" type="button" data-back>Voltar e editar</button>
+        </footer>
+      </section>
+
+      <!-- PASSO 5 — Sucesso -->
+      <section class="screen" data-step="success">
+        <div class="screen-body screen-body--center">
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <h1 class="display-md">Você já é investidor!</h1>
+          <p class="body-text" style="text-align: center; max-width: 28ch;">
+            Sua aplicação de <strong class="numeric" id="success-amount">R$ 50,00</strong> foi confirmada.
+          </p>
+          <article class="card receipt">
+            <div class="receipt__row"><span>CDB Arena · 100% CDI</span></div>
+            <div class="receipt__row"><span>Aplicado em</span><span class="numeric">01/06/26</span></div>
+            <div class="receipt__row"><span>Protocolo</span><span class="numeric">#AC-48291</span></div>
+          </article>
+          <div class="spacer"></div>
+        </div>
+        <footer class="screen-footer">
+          <button class="btn btn--primary" type="button" data-goto="home-deferred">Ver meu investimento</button>
+          <button class="btn btn--text" type="button" data-goto="home-deferred">Ir para home</button>
+        </footer>
+      </section>
+
+      <!-- HOME F2 — Explorar depois -->
+      <section class="screen" data-step="home-deferred">
+        <header class="app-header">
+          <div class="brand-lockup">
+            <div class="brand-symbol" aria-hidden="true">A</div>
+            <span class="brand-wordmark">arenacash</span>
+          </div>
+          <button class="icon-btn" type="button" aria-label="Perfil">👤</button>
+        </header>
+        <div class="screen-body">
+          <p class="home-greeting">Olá, investidor 👋</p>
+          <article class="card card--hero hero-card">
+            <p class="hero-card__title">Continue sua primeira aplicação</p>
+            <p class="hero-card__subtitle">Falta pouco: R$ 50 em renda fixa</p>
+            <button class="btn btn--primary" type="button" data-goto="welcome">Continuar</button>
+          </article>
+          <p class="section-label">Outros produtos</p>
+          <div class="product-grid">
+            <div class="product-mini">Ações</div>
+            <div class="product-mini">Fundos</div>
+            <div class="product-mini">Cripto</div>
+            <div class="product-mini">Tesouro</div>
+          </div>
+        </div>
+        <footer class="pa-footer" aria-label="Product Arena">
+          <div class="pa-logo"><span class="pa-logo__product">PRODUCT</span> <span class="pa-logo__arena">ARENA</span></div>
+        </footer>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
