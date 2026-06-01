@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visão mensal — ArenaCash</title>
+  <link rel="stylesheet" href="css/arenacash.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand-lockup">
+        <div class="brand-symbol" aria-hidden="true">A</div>
+        <span class="brand-wordmark">arenacash</span>
+      </div>
+      <nav class="site-nav" aria-label="Dashboard">
+        <a href="index.html" data-page="index">Visão geral</a>
+        <a href="funil-ativacao.html" data-page="funil">Funil</a>
+        <a href="visao-mensal.html" data-page="mensal" aria-current="page">Mensal</a>
+        <a href="comparativo-planos.html" data-page="planos">Free vs Pro</a>
+        <a href="suporte-sinais.html" data-page="suporte">Suporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="section-label">Ângulo 2 · Queda estrutural</p>
+    <h1>Visão mensal</h1>
+    <p class="lead">
+      Ativação total cai de 36,4% (dez/25) para 24,2% (mar/26). No Free: 35% → 22% em quatro meses —
+      enquanto signups mensais sobem de 19,3k para 27,4k.
+    </p>
+
+    <div class="grid-3">
+      <article class="card card--stat">
+        <div class="stat-value numeric">78.000</div>
+        <div class="stat-label">Signups Q1/26</div>
+      </article>
+      <article class="card card--stat">
+        <div class="stat-value numeric">22.328</div>
+        <div class="stat-label">Ativados Q1/26</div>
+        <div class="stat-delta">+0,9% vs out–dez</div>
+      </article>
+      <article class="card card--stat">
+        <div class="stat-value stat-value--alert numeric">28,6%</div>
+        <div class="stat-label">Taxa ponderada Q1</div>
+        <div class="stat-delta negative">Memo fechamento: 24%</div>
+      </article>
+    </div>
+
+    <div class="block-spacer"></div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>Ativação por mês (%)</h3>
+        <div class="chart-wrap chart-wrap--tall">
+          <canvas id="chart-mensal-ativacao"></canvas>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Signups Free (mês)</h3>
+        <div class="chart-wrap chart-wrap--tall">
+          <canvas id="chart-mensal-signups"></canvas>
+        </div>
+      </article>
+    </div>
+
+    <div class="block-spacer"></div>
+
+    <article class="card">
+      <h3>Guardrails mensais — Free</h3>
+      <div class="chart-wrap">
+        <canvas id="chart-guardrails"></canvas>
+      </div>
+    </article>
+
+    <div class="block-spacer"></div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Mês</th>
+          <th class="numeric">Ativação total</th>
+          <th class="numeric">Ativação Free</th>
+          <th class="numeric">Churn Free</th>
+          <th class="numeric">Tickets Free</th>
+          <th class="numeric">NPS Free</th>
+        </tr>
+      </thead>
+      <tbody id="tabela-mensal"></tbody>
+    </table>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="footer-source" id="footer-source"></p>
+      <div class="pa-logo" aria-label="Product Arena">
+        <span class="pa-logo__product">PRODUCT</span>
+        <span class="pa-logo__arena">ARENA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setActiveNav('mensal');
+      setFooterSource('footer-source', 'mensal');
+      const m = ARENACASH_DATA.monthly;
+      const labels = m.labels;
+
+      lineChart('chart-mensal-ativacao', labels, [
+        {
+          label: 'Free',
+          data: m.free.ativacao,
+          borderColor: CHART_COLORS.red,
+          backgroundColor: CHART_COLORS.redArea,
+          fill: true,
+          tension: 0.15,
+          borderWidth: 2,
+        },
+        {
+          label: 'Total (Free + Pro)',
+          data: m.total.ativacao,
+          borderColor: CHART_COLORS.black,
+          borderDash: [5, 3],
+          tension: 0.15,
+          borderWidth: 1.5,
+        },
+        {
+          label: 'Pro',
+          data: m.pro.ativacao,
+          borderColor: CHART_COLORS.info,
+          tension: 0.15,
+          borderWidth: 1.5,
+        },
+      ], {
+        annotationLines: [{ value: 40, label: 'Meta Q2', color: CHART_COLORS.success }],
+      });
+
+      barChart('chart-mensal-signups', labels, [{
+        label: 'Signups Free',
+        data: m.free.signups,
+        backgroundColor: CHART_COLORS.red,
+        borderRadius: 6,
+      }], { scales: baseScales('Signups') });
+
+      const guardScales = {
+        x: { grid: { color: CHART_COLORS.neutralLine } },
+        y: {
+          position: 'left',
+          title: { display: true, text: 'Churn %' },
+          min: 0,
+          max: 10,
+          grid: { color: CHART_COLORS.neutralLine },
+        },
+        y1: {
+          position: 'right',
+          title: { display: true, text: 'Tickets' },
+          min: 0,
+          grid: { drawOnChartArea: false },
+        },
+      };
+
+      lineChart('chart-guardrails', labels, [
+        {
+          label: 'Churn mensal Free',
+          data: m.free.churn,
+          yAxisID: 'y',
+          borderColor: CHART_COLORS.error,
+          borderWidth: 2,
+          tension: 0.15,
+        },
+        {
+          label: 'Tickets Free (mês)',
+          data: m.free.tickets,
+          yAxisID: 'y1',
+          borderColor: CHART_COLORS.warning,
+          borderDash: [4, 4],
+          tension: 0.15,
+        },
+      ], { scales: guardScales, chartOptions: { scales: guardScales } });
+
+      const tbody = document.getElementById('tabela-mensal');
+      labels.forEach((mes, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${mes}</td>
+          <td class="numeric">${m.total.ativacao[i].toFixed(1)}%</td>
+          <td class="numeric">${m.free.ativacao[i].toFixed(1)}%</td>
+          <td class="numeric">${m.free.churn[i].toFixed(1)}%</td>
+          <td class="numeric">${m.free.tickets[i].toLocaleString('pt-BR')}</td>
+          <td class="numeric">${m.free.nps[i]}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    });
+  </script>
+</body>
+</html>

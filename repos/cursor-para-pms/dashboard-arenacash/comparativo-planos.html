@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free vs Pro — ArenaCash</title>
+  <link rel="stylesheet" href="css/arenacash.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand-lockup">
+        <div class="brand-symbol" aria-hidden="true">A</div>
+        <span class="brand-wordmark">arenacash</span>
+      </div>
+      <nav class="site-nav" aria-label="Dashboard">
+        <a href="index.html" data-page="index">Visão geral</a>
+        <a href="funil-ativacao.html" data-page="funil">Funil</a>
+        <a href="visao-mensal.html" data-page="mensal">Mensal</a>
+        <a href="comparativo-planos.html" data-page="planos" aria-current="page">Free vs Pro</a>
+        <a href="suporte-sinais.html" data-page="suporte">Suporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="section-label">Ângulo 3 · Contraste de planos</p>
+    <h1>Free vs Pro</h1>
+    <p class="lead">
+      O gargalo não é o produto em geral: em março/2026, ativação Pro 47% vs Free 22% (gap 25 p.p.).
+      Pro também caiu (64% em nov/25), mas o volume e o impacto são dominados pelo Free (~92% dos signups).
+    </p>
+
+    <div class="grid-2">
+      <article class="card card--stat">
+        <div class="stat-value stat-value--alert numeric">22%</div>
+        <div class="stat-label">Ativação Free <span class="badge badge--free">mar/26</span></div>
+        <div class="stat-delta negative">−13 p.p. vs baseline</div>
+      </article>
+      <article class="card card--stat">
+        <div class="stat-value stat-value--ok numeric">47%</div>
+        <div class="stat-label">Ativação Pro <span class="badge badge--pro">mar/26</span></div>
+        <div class="stat-delta negative">Era 64% em nov/25</div>
+      </article>
+    </div>
+
+    <div class="block-spacer"></div>
+
+    <article class="card">
+      <h3>Ativação semanal — Free vs Pro</h3>
+      <div class="chart-wrap chart-wrap--tall">
+        <canvas id="chart-planos-semanal"></canvas>
+      </div>
+    </article>
+
+    <div class="block-spacer"></div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>Mar/26 — snapshot semanal</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Métrica</th>
+              <th><span class="badge badge--free">Free</span></th>
+              <th><span class="badge badge--pro">Pro</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ativação 30d</td>
+              <td class="numeric">22,0%</td>
+              <td class="numeric">47,0%</td>
+            </tr>
+            <tr>
+              <td>Signups/semana (méd.)</td>
+              <td class="numeric">~6.850</td>
+              <td class="numeric">~650</td>
+            </tr>
+            <tr>
+              <td>Churn semanal</td>
+              <td class="numeric">7,0%</td>
+              <td class="numeric">4,5%</td>
+            </tr>
+            <tr>
+              <td>NPS</td>
+              <td class="numeric">38</td>
+              <td class="numeric">62</td>
+            </tr>
+            <tr>
+              <td>Tickets/semana (méd.)</td>
+              <td class="numeric">220</td>
+              <td class="numeric">~52</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+      <article class="card">
+        <h3>Ativação mensal Pro</h3>
+        <div class="chart-wrap">
+          <canvas id="chart-pro-mensal"></canvas>
+        </div>
+      </article>
+    </div>
+
+    <div class="callout">
+      <p>Diagnóstico: investir no fluxo pós-signup do Free (primeira aplicação mínima) — não escalar aquisição em canais com ativação &lt; 20%.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="footer-source" id="footer-source"></p>
+      <div class="pa-logo" aria-label="Product Arena">
+        <span class="pa-logo__product">PRODUCT</span>
+        <span class="pa-logo__arena">ARENA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setActiveNav('planos');
+      setFooterSource('footer-source', 'planos');
+      const w = ARENACASH_DATA.weekly;
+
+      lineChart('chart-planos-semanal', w.labels, [
+        {
+          label: 'Free',
+          data: w.free.ativacao,
+          borderColor: CHART_COLORS.red,
+          backgroundColor: CHART_COLORS.redArea,
+          fill: true,
+          tension: 0.2,
+          borderWidth: 2,
+        },
+        {
+          label: 'Pro',
+          data: w.pro.ativacao,
+          borderColor: CHART_COLORS.info,
+          tension: 0.2,
+          borderWidth: 2,
+        },
+      ], { scales: percentScale(70) });
+
+      const m = ARENACASH_DATA.monthly;
+      barChart('chart-pro-mensal', m.labels, [{
+        label: 'Ativação Pro (%)',
+        data: m.pro.ativacao,
+        backgroundColor: CHART_COLORS.info,
+        borderRadius: 6,
+      }], { scales: percentScale(70) });
+    });
+  </script>
+</body>
+</html>

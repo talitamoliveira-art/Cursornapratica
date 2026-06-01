@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onboarding Q1→Q2 — ArenaCash</title>
+  <link rel="stylesheet" href="css/arenacash.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand-lockup">
+        <div class="brand-symbol" aria-hidden="true">A</div>
+        <span class="brand-wordmark">arenacash</span>
+      </div>
+      <nav class="site-nav" aria-label="Dashboard">
+        <a href="index.html" data-page="index" aria-current="page">Visão geral</a>
+        <a href="funil-ativacao.html" data-page="funil">Funil</a>
+        <a href="visao-mensal.html" data-page="mensal">Mensal</a>
+        <a href="comparativo-planos.html" data-page="planos">Free vs Pro</a>
+        <a href="suporte-sinais.html" data-page="suporte">Suporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="section-label">Onboarding &amp; Ativação · Q1→Q2 2026</p>
+    <h1>Dashboard de onboarding</h1>
+    <p class="lead">
+      Quebra do meio do funil no plano Free: signups sobem, ativação em 30 dias cai de 35% para 22%.
+      Navegue pelas visões abaixo — alinhadas à análise executiva de março/2026.
+    </p>
+
+    <div class="grid-4">
+      <article class="card card--stat">
+        <div class="stat-value stat-value--alert numeric">22%</div>
+        <div class="stat-label">Ativação Free (mar/26)</div>
+        <div class="stat-delta negative">−13 p.p. vs baseline out–dez</div>
+      </article>
+      <article class="card card--stat">
+        <div class="stat-value numeric">78k</div>
+        <div class="stat-label">Signups Q1/26</div>
+        <div class="stat-delta">+32% vs out–dez/25</div>
+      </article>
+      <article class="card card--stat">
+        <div class="stat-value numeric">25 p.p.</div>
+        <div class="stat-label">Gap Free vs Pro (mar)</div>
+        <div class="stat-delta">47% Pro · 22% Free</div>
+      </article>
+      <article class="card card--stat">
+        <div class="stat-value stat-value--alert numeric">40%</div>
+        <div class="stat-label">Meta Q2 (memo Ivy)</div>
+        <div class="stat-delta">Intermediária abr: 30%</div>
+      </article>
+    </div>
+
+    <div class="block-spacer"></div>
+
+    <div class="callout">
+      <p><strong>Recomendação central:</strong> priorizar “primeira aplicação em 7 dias” no Free antes de escalar aquisição. North star: ativação 30% em abril → 40% no Q2.</p>
+    </div>
+
+    <p class="section-label" style="margin-top: 48px;">Explorar</p>
+    <h2 class="heading-lg" style="margin-bottom: 24px;">Páginas do dashboard</h2>
+
+    <div class="grid-2">
+      <a class="nav-card" href="funil-ativacao.html">
+        <article class="card">
+          <h3>Funil semanal</h3>
+          <p>Signups vs ativação Free, marcos W05→W06 e março. Eixo temporal semanal.</p>
+          <span class="card-cta">Abrir →</span>
+        </article>
+      </a>
+      <a class="nav-card" href="visao-mensal.html">
+        <article class="card">
+          <h3>Visão mensal</h3>
+          <p>Queda estrutural out/25 → mar/26: ativação, churn e tickets por mês.</p>
+          <span class="card-cta">Abrir →</span>
+        </article>
+      </a>
+      <a class="nav-card" href="comparativo-planos.html">
+        <article class="card">
+          <h3>Free vs Pro</h3>
+          <p>Contraste de ativação e volume — gargalo na jornada pós-signup do Free.</p>
+          <span class="card-cta">Abrir →</span>
+        </article>
+      </a>
+      <a class="nav-card" href="suporte-sinais.html">
+        <article class="card">
+          <h3>Suporte &amp; sinais</h3>
+          <p>Tickets, NPS, CSAT e categorias Q1 — correlação com drop-off.</p>
+          <span class="card-cta">Abrir →</span>
+        </article>
+      </a>
+    </div>
+
+    <div class="block-spacer"></div>
+
+    <section>
+      <h2 class="heading-lg">Referências rápidas</h2>
+      <table class="data-table" style="margin-top: 16px;">
+        <thead>
+          <tr>
+            <th>Período</th>
+            <th class="numeric">Ativação Free</th>
+            <th class="numeric">Churn sem. médio</th>
+            <th class="numeric">Tickets/sem.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Out–Dez/25</td>
+            <td class="numeric">35,3%</td>
+            <td class="numeric">4,23%</td>
+            <td class="numeric">~103</td>
+          </tr>
+          <tr>
+            <td>Jan–Mar/26</td>
+            <td class="numeric">26,5%</td>
+            <td class="numeric">5,92%</td>
+            <td class="numeric">~169</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="footer-source" id="footer-source">Fonte dos dados: analise-onboarding-arenacash.md · datasets acima</p>
+      <div class="pa-logo" aria-label="Product Arena">
+        <span class="pa-logo__product">PRODUCT</span>
+        <span class="pa-logo__arena">ARENA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script>setActiveNav('index'); setFooterSource('footer-source', 'index');</script>
+</body>
+</html>

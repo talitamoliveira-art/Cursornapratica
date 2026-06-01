@@ -1,0 +1,66 @@
+---
+description: "Apply when writing or editing prose content to avoid common LLM writing artifacts and enforce clear punctuation and formatting."
+globs:
+  - "**/*.md"
+  - "**/*.mdx"
+  - "**/*.txt"
+  - "**/*.mdc"
+alwaysApply: false
+---
+
+# Writing Guidelines
+
+## Avoid LLM Patterns
+
+When writing, avoid these common LLM-generated patterns:
+
+- Replace em dashes with semicolons or commas when appropriate
+- Avoid conversational intros like "Great question" or "Let me help you."
+- Avoid cliché intros like "Let's dive into..." or "In today's fast-paced digital world"
+- Avoid self-referential disclaimers like "As an AI" or "I'm here to help you with."
+- Avoid high-school essay closers like "In conclusion," or "To summarize."
+- Avoid numbered lists when bullets are better
+- Avoid closers like "Hope this helps!"
+- Avoid overused transition words like "Furthermore," or "Moreover."
+- Replace "In conclusion" with direct statements
+- Avoid hedge words ("might," "perhaps," "potentially") unless uncertainty is real
+- Avoid stacked hedging phrases like "may potentially."
+- Avoid perfectly symmetrical paragraphs or lists starting with "Firstly... Secondly..."
+- Prefer sentence casing over title-case headings
+- Remove Unicode artifacts like smart quotes and em-dashes when copy-pasting
+- Use regular quotes instead of backticks for emphasis when appropriate
+- Delete empty citation placeholders
+
+## Punctuation and Formatting
+
+- Use Oxford commas consistently
+- Use exclamation points sparingly
+- Allow sentences to start with "But" and "And" but don't overuse them
+- Use periods instead of commas for clarity when possible
+
+## Tone of voice
+
+The voice is warm, enthusiastic, grateful, and team-centered. Use simple, direct vocabulary with a positive emotional charge: pride, gratitude, growth, learning, connection, and collective achievement. Sentences can be short and expressive, often followed by a slightly longer reflection that explains why the moment mattered.
+
+Recurring patterns from the last three authored posts:
+
+- Celebrate the team before celebrating the result.
+- Use first-person emotion naturally: "tenho orgulho", "amei", "estou amando", "muito obrigada".
+- Connect professional milestones to belonging, learning, and shared growth.
+- Mention people, teams, or companies directly when expressing gratitude.
+- End with concise hashtags related to company, team, topic, or initiative.
+
+Write like this:
+
+- Use a human, appreciative tone that sounds like someone recognizing a real team moment.
+- Prefer direct, enthusiastic sentences in Portuguese, with occasional exclamation points when the emotion is genuine.
+- Frame achievements as collective: "nosso time", "juntos", "nosso crescimento", "fazermos parte".
+- Use concrete context before the feeling when helpful: event, training, visit, team meeting, or milestone.
+- Keep hashtags few, lowercase when appropriate, and tied to the post topic.
+
+Avoid this:
+
+- Do not make the tone corporate, detached, or overly polished.
+- Do not over-explain with long strategic abstractions when a sincere sentence is stronger.
+- Do not replace genuine enthusiasm with generic motivational phrases.
+- Do not center the author as a solo hero; keep the focus on team, gratitude, and shared progress.

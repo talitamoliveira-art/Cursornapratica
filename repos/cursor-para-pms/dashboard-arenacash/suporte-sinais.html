@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suporte &amp; sinais — ArenaCash</title>
+  <link rel="stylesheet" href="css/arenacash.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand-lockup">
+        <div class="brand-symbol" aria-hidden="true">A</div>
+        <span class="brand-wordmark">arenacash</span>
+      </div>
+      <nav class="site-nav" aria-label="Dashboard">
+        <a href="index.html" data-page="index">Visão geral</a>
+        <a href="funil-ativacao.html" data-page="funil">Funil</a>
+        <a href="visao-mensal.html" data-page="mensal">Mensal</a>
+        <a href="comparativo-planos.html" data-page="planos">Free vs Pro</a>
+        <a href="suporte-sinais.html" data-page="suporte" aria-current="page">Suporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="section-label">Ângulo 4 · Correlação operacional</p>
+    <h1>Suporte &amp; sinais</h1>
+    <p class="lead">
+      NPS Free 50 → 38 (W40 → W13); tickets Free 80 → 220/semana (+175%).
+      No Q1, 28% dos tickets Free são Onboarding — maior categoria única.
+    </p>
+
+    <div class="grid-3">
+      <article class="card card--stat">
+        <div class="stat-value stat-value--alert numeric">220</div>
+        <div class="stat-label">Tickets Free/sem. (mar)</div>
+        <div class="stat-delta negative">Meta guardrail: ≤ 180</div>
+      </article>
+      <article class="card card--stat">
+        <div class="stat-value numeric">38</div>
+        <div class="stat-label">NPS Free (mar)</div>
+        <div class="stat-delta negative">−12 pts vs W40</div>
+      </article>
+      <article class="card card--stat">
+        <div class="stat-value numeric">62</div>
+        <div class="stat-label">Tickets Onboarding Q1</div>
+        <div class="stat-delta">28% do volume Free</div>
+      </article>
+    </div>
+
+    <div class="block-spacer"></div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>NPS &amp; DAU/MAU Free (semanal)</h3>
+        <div class="chart-wrap chart-wrap--tall">
+          <canvas id="chart-nps"></canvas>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Churn semanal Free (%)</h3>
+        <div class="chart-wrap chart-wrap--tall">
+          <canvas id="chart-churn"></canvas>
+        </div>
+      </article>
+    </div>
+
+    <div class="block-spacer"></div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>Resumo operacional Q1 (2026)</h3>
+        <div class="chart-wrap">
+          <canvas id="chart-csat"></canvas>
+        </div>
+        <p style="font-size: 12px; color: var(--neutral-500); margin-top: 12px;">
+          Tickets abertos por semana (atendimento-resumo) · eixo temporal semanal
+        </p>
+      </article>
+      <article class="card">
+        <h3>Categorias — tickets Free Q1</h3>
+        <div class="chart-wrap">
+          <canvas id="chart-categorias"></canvas>
+        </div>
+      </article>
+    </div>
+
+    <div class="block-spacer"></div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Guardrail</th>
+          <th class="numeric">Hoje (mar)</th>
+          <th class="numeric">Meta abr</th>
+          <th class="numeric">Meta Q2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ativação Free 30d <span class="badge badge--meta">North star</span></td>
+          <td class="numeric">22%</td>
+          <td class="numeric">30%</td>
+          <td class="numeric">40%</td>
+        </tr>
+        <tr>
+          <td>Churn semanal Free</td>
+          <td class="numeric">7,0%</td>
+          <td class="numeric">≤ 5%</td>
+          <td class="numeric">~4% mensal</td>
+        </tr>
+        <tr>
+          <td>Tickets/semana Free</td>
+          <td class="numeric">220</td>
+          <td class="numeric">≤ ~180</td>
+          <td class="numeric">Estabilizar</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="footer-source" id="footer-source"></p>
+      <div class="pa-logo" aria-label="Product Arena">
+        <span class="pa-logo__product">PRODUCT</span>
+        <span class="pa-logo__arena">ARENA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setActiveNav('suporte');
+      setFooterSource('footer-source', 'suporte');
+      const w = ARENACASH_DATA.weekly;
+      const f = w.free;
+
+      const npsScales = {
+        x: { grid: { color: CHART_COLORS.neutralLine } },
+        y: {
+          position: 'left',
+          min: 30,
+          max: 55,
+          title: { display: true, text: 'NPS' },
+          grid: { color: CHART_COLORS.neutralLine },
+        },
+        y1: {
+          position: 'right',
+          min: 20,
+          max: 28,
+          title: { display: true, text: 'DAU/MAU %' },
+          grid: { drawOnChartArea: false },
+          ticks: { callback: (v) => v + '%' },
+        },
+      };
+
+      lineChart('chart-nps', w.labels, [
+        {
+          label: 'NPS Free',
+          data: f.nps,
+          yAxisID: 'y',
+          borderColor: CHART_COLORS.red,
+          borderWidth: 2,
+          tension: 0.2,
+        },
+        {
+          label: 'DAU/MAU %',
+          data: f.dauMau,
+          yAxisID: 'y1',
+          borderColor: CHART_COLORS.black,
+          borderDash: [4, 4],
+          tension: 0.2,
+        },
+      ], { scales: npsScales, chartOptions: { scales: npsScales } });
+
+      const churnScales = baseScales('Churn %');
+      churnScales.y.min = 3;
+      churnScales.y.max = 8;
+      churnScales.y.ticks = { callback: (v) => v + '%' };
+      lineChart('chart-churn', w.labels, [{
+        label: 'Churn semanal Free',
+        data: f.churn,
+        borderColor: CHART_COLORS.error,
+        backgroundColor: 'rgba(217, 52, 52, 0.08)',
+        fill: true,
+        tension: 0.2,
+        borderWidth: 2,
+      }], {
+        scales: churnScales,
+        annotationLines: [{ value: 5, label: 'Meta abr ≤5%', color: CHART_COLORS.warning }],
+      });
+
+      const s = ARENACASH_DATA.support.resumoSemanal;
+      const csatScales = {
+        x: { grid: { color: CHART_COLORS.neutralLine } },
+        y: {
+          position: 'left',
+          beginAtZero: true,
+          title: { display: true, text: 'Tickets' },
+          grid: { color: CHART_COLORS.neutralLine },
+        },
+        y1: {
+          position: 'right',
+          min: 2,
+          max: 5,
+          title: { display: true, text: 'CSAT' },
+          grid: { drawOnChartArea: false },
+        },
+      };
+
+      new Chart(document.getElementById('chart-csat'), {
+        type: 'bar',
+        data: {
+          labels: s.labels,
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Tickets abertos',
+              data: s.tickets,
+              yAxisID: 'y',
+              backgroundColor: 'rgba(255, 73, 76, 0.75)',
+              borderRadius: 4,
+            },
+            {
+              type: 'line',
+              label: 'CSAT médio',
+              data: s.csat,
+              yAxisID: 'y1',
+              borderColor: CHART_COLORS.black,
+              borderWidth: 2,
+              tension: 0.2,
+              pointRadius: 4,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom' },
+            tooltip: { backgroundColor: CHART_COLORS.black },
+          },
+          scales: csatScales,
+        },
+      });
+
+      const cats = ARENACASH_DATA.support.categoriasQ1;
+      horizontalBarChart(
+        'chart-categorias',
+        cats.map((c) => c.categoria),
+        cats.map((c) => c.count),
+        CHART_COLORS.red
+      );
+    });
+  </script>
+</body>
+</html>

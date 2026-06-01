@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funil semanal — ArenaCash</title>
+  <link rel="stylesheet" href="css/arenacash.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand-lockup">
+        <div class="brand-symbol" aria-hidden="true">A</div>
+        <span class="brand-wordmark">arenacash</span>
+      </div>
+      <nav class="site-nav" aria-label="Dashboard">
+        <a href="index.html" data-page="index">Visão geral</a>
+        <a href="funil-ativacao.html" data-page="funil" aria-current="page">Funil</a>
+        <a href="visao-mensal.html" data-page="mensal">Mensal</a>
+        <a href="comparativo-planos.html" data-page="planos">Free vs Pro</a>
+        <a href="suporte-sinais.html" data-page="suporte">Suporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="section-label">Ângulo 1 · Meio do funil</p>
+    <h1>Funil semanal</h1>
+    <p class="lead">
+      O topo cresce (~4,2k → ~7,5k signups Free/semana) enquanto a ativação cai de 34% para 22% entre W01 e W13.
+      Inflexão crítica: W05→W06 (−5 p.p.) e degrau em março (W10+).
+    </p>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>Ativação Free (%)</h3>
+        <div class="chart-wrap chart-wrap--tall">
+          <canvas id="chart-ativacao" role="img" aria-label="Gráfico de ativação semanal Free"></canvas>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Signups Free (semana)</h3>
+        <div class="chart-wrap chart-wrap--tall">
+          <canvas id="chart-signups" role="img" aria-label="Gráfico de signups semanais Free"></canvas>
+        </div>
+      </article>
+    </div>
+
+    <div class="block-spacer"></div>
+
+    <article class="card">
+      <h3>Ativação vs tickets de suporte (Free)</h3>
+      <div class="chart-wrap chart-wrap--tall">
+        <canvas id="chart-dual" role="img" aria-label="Ativação e tickets na mesma linha do tempo"></canvas>
+      </div>
+    </article>
+
+    <div class="block-spacer"></div>
+
+    <div class="callout">
+      <p>W05→W06: ativação 32% → 27%; tickets 120 → 173 (+44%). Padrão coerente com usuários perdidos entre cadastro e primeira aplicação.</p>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Marco</th>
+          <th>Semana</th>
+          <th class="numeric">Ativação Free</th>
+          <th class="numeric">Tickets Free</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Baseline out–dez</td><td>W40–W52</td><td class="numeric">~35%</td><td class="numeric">80–125</td></tr>
+        <tr><td>Jan estável</td><td>W01–W05</td><td class="numeric">32%</td><td class="numeric">114–126</td></tr>
+        <tr><td>Inflexão</td><td>W06</td><td class="numeric">27%</td><td class="numeric">173</td></tr>
+        <tr><td>Março</td><td>W10–W13</td><td class="numeric">22%</td><td class="numeric">211–229</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="footer-source" id="footer-source"></p>
+      <div class="pa-logo" aria-label="Product Arena">
+        <span class="pa-logo__product">PRODUCT</span>
+        <span class="pa-logo__arena">ARENA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setActiveNav('funil');
+      setFooterSource('footer-source', 'funil');
+      const w = ARENACASH_DATA.weekly;
+      const labels = w.labels;
+      const f = w.free;
+
+      lineChart('chart-ativacao', labels, [{
+        label: 'Ativação Free (30d)',
+        data: f.ativacao,
+        borderColor: CHART_COLORS.red,
+        backgroundColor: CHART_COLORS.redArea,
+        fill: true,
+        tension: 0.2,
+        pointRadius: 2,
+        borderWidth: 2,
+      }], {
+        annotationLines: [
+          { value: 35.3, label: 'Baseline 35,3%', color: CHART_COLORS.neutral, dash: [6, 4] },
+          { value: 40, label: 'Meta Q2 40%', color: CHART_COLORS.success, dash: [4, 4] },
+          { value: 30, label: 'Meta abr 30%', color: CHART_COLORS.warning, dash: [4, 4] },
+        ],
+      });
+
+      const signupsScale = baseScales('Signups');
+      signupsScale.y.beginAtZero = true;
+      barChart('chart-signups', labels, [{
+        label: 'Novos signups Free',
+        data: f.signups,
+        backgroundColor: 'rgba(10, 10, 10, 0.75)',
+        borderRadius: 4,
+      }], { scales: signupsScale });
+
+      const dualY = {
+        x: { grid: { color: CHART_COLORS.neutralLine } },
+        y: {
+          type: 'linear',
+          position: 'left',
+          min: 15,
+          max: 40,
+          title: { display: true, text: 'Ativação %' },
+          ticks: { callback: (v) => v + '%' },
+          grid: { color: CHART_COLORS.neutralLine },
+        },
+        y1: {
+          type: 'linear',
+          position: 'right',
+          min: 0,
+          max: 250,
+          title: { display: true, text: 'Tickets' },
+          grid: { drawOnChartArea: false },
+        },
+      };
+
+      lineChart('chart-dual', labels, [
+        {
+          label: 'Ativação %',
+          data: f.ativacao,
+          yAxisID: 'y',
+          borderColor: CHART_COLORS.red,
+          backgroundColor: CHART_COLORS.redArea,
+          fill: false,
+          tension: 0.2,
+          borderWidth: 2,
+        },
+        {
+          label: 'Tickets suporte',
+          data: f.tickets,
+          yAxisID: 'y1',
+          borderColor: CHART_COLORS.warning,
+          borderDash: [4, 4],
+          tension: 0.2,
+          borderWidth: 1.5,
+          pointRadius: 0,
+        },
+      ], { scales: dualY, chartOptions: { scales: dualY } });
+    });
+  </script>
+</body>
+</html>
